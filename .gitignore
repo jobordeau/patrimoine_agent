@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.eggs/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Données sensibles
+.env
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+data/
+backups/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Frontend (à venir)
+node_modules/
+.next/
+out/
+build/
+dist/

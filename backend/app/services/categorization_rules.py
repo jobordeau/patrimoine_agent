@@ -1,0 +1,219 @@
+"""Règles de catégorisation par défaut, adaptées au contexte français.
+
+Format : pour chaque catégorie, une liste de patterns regex qui matchent
+le libellé brut (raw_label) tel qu'envoyé par la banque.
+
+Les patterns sont matchés en case-insensitive. Si plusieurs catégories
+matchent une transaction, c'est la première dans l'ordre qui gagne —
+l'ordre dans cette liste a donc une importance.
+
+Ces règles sont un point de départ : tu peux les éditer à volonté, et
+quand l'agent IA aura accès à la DB il pourra suggérer / créer des
+règles personnalisées en se basant sur tes corrections manuelles.
+"""
+from __future__ import annotations
+
+# Règles dans l'ordre de priorité (la première qui match gagne).
+# Note : on commence par les virements internes pour qu'ils ne soient
+# pas re-classés en "Salaire" ou "Divers".
+DEFAULT_RULES: list[tuple[str, list[str]]] = [
+    (
+        "Virement interne",
+        [
+            r"\bvir\s+sepa\s+livret",
+            r"\bvirement\s+vers\s+pea",
+            r"\bvir\s+inst\s+(?:vers|de)\s+(?:livret|pea|cto|assurance|per)",
+            r"\btransfert\s+interne",
+        ],
+    ),
+    (
+        "Salaire",
+        [
+            r"\bvir\s+inst\s+recu\s+sal",
+            r"\bvirement\s+sal",
+            r"\bsalaire\b",
+            r"\bpaie\b",
+            r"\bbulletin\s+de\s+paie",
+        ],
+    ),
+    (
+        "Alimentation",
+        [
+            r"\bcarrefour\b",
+            r"\bauchan\b",
+            r"\bleclerc\b",
+            r"\bintermarche\b",
+            r"\bsuper\s*u\b",
+            r"\bsuper\s*marche\b",
+            r"\bcasino\b",
+            r"\blidl\b",
+            r"\baldi\b",
+            r"\bmonoprix\b",
+            r"\bfranprix\b",
+            r"\bpicard\b",
+            r"\bgrand\s+frais\b",
+            r"\bbio\s*c\s*bon\b",
+            r"\bnaturalia\b",
+            r"\bboulangerie\b",
+            r"\bboucherie\b",
+        ],
+    ),
+    (
+        "Restaurants",
+        [
+            r"\brestaurant\b",
+            r"\bmcdonald",
+            r"\bburger\s*king",
+            r"\bkfc\b",
+            r"\bsubway\b",
+            r"\bdomino",
+            r"\bpizza\b",
+            r"\bsushi\b",
+            r"\bbrasserie\b",
+            r"\bbistrot\b",
+            r"\bcafe\b",
+            r"\bstarbucks\b",
+            r"\bdeliveroo\b",
+            r"\buber\s*eats\b",
+            r"\bfrichti\b",
+        ],
+    ),
+    (
+        "Transport",
+        [
+            r"\bsncf\b",
+            r"\boui\.?sncf",
+            r"\bratp\b",
+            r"\bnavigo\b",
+            r"\buber\b(?!\s*eats)",
+            r"\bbolt\b",
+            r"\bblablacar\b",
+            r"\btotal\s*(?:energies|access)?\b",
+            r"\bshell\b",
+            r"\besso\b",
+            r"\bbp\s+station",
+            r"\bavia\b",
+            r"\bstation\s+service",
+            r"\bcarburant\b",
+            r"\bpeage\b",
+            r"\bvinci\s+autoroute",
+            r"\bsanef\b",
+            r"\bparking\b",
+        ],
+    ),
+    (
+        "Logement",
+        [
+            r"\bloyer\b",
+            r"\bsyndic\b",
+            r"\bcopropriete\b",
+            r"\btaxe\s+fonciere",
+            r"\btaxe\s+habitation",
+            r"\bcaf\b",
+        ],
+    ),
+    (
+        "Énergie & Eau",
+        [
+            r"\bedf\b",
+            r"\bengie\b",
+            r"\btotal\s*direct\s*energie",
+            r"\bveolia\b",
+            r"\bsuez\b",
+            r"\beaux?\s+de\s+paris",
+        ],
+    ),
+    (
+        "Abonnements",
+        [
+            r"\bnetflix\b",
+            r"\bspotify\b",
+            r"\bdeezer\b",
+            r"\byoutube\s*premium",
+            r"\bdisney\s*\+?",
+            r"\bprime\s+video",
+            r"\bcanal\s*\+",
+            r"\bamazon\s+prime\b",
+            r"\bicloud\b",
+            r"\bgoogle\s+(?:storage|one)",
+            r"\bdropbox\b",
+            r"\bmicrosoft\s+365",
+            r"\boffice\s+365",
+            r"\bchatgpt\b",
+            r"\bclaude\.?ai",
+            r"\banthropic\b",
+            r"\bopenai\b",
+            r"\bgithub\b",
+            r"\bsfr\b",
+            r"\borange\s+(?:mobile|france)",
+            r"\bbouygues\s+telecom",
+            r"\bfree\s+mobile\b",
+            r"\bfree\s+sas",
+            r"\bsosh\b",
+            r"\bred\s+by\s+sfr",
+            r"\bnordvpn\b",
+            r"\bprotonmail\b",
+            r"\bproton\b",
+        ],
+    ),
+    (
+        "Santé",
+        [
+            r"\bpharmacie\b",
+            r"\bmedecin\b",
+            r"\bdentiste\b",
+            r"\bopticien\b",
+            r"\blaboratoire\b",
+            r"\bhopital\b",
+            r"\bclinique\b",
+            r"\bmutuelle\b",
+            r"\bharmonie\s+mutuelle",
+            r"\bmaaf\s+sante",
+            r"\bcpam\b",
+        ],
+    ),
+    (
+        "Loisirs",
+        [
+            r"\bfnac\b",
+            r"\bdarty\b",
+            r"\bcultura\b",
+            r"\bcinema\b",
+            r"\bugc\b",
+            r"\bpathe\b",
+            r"\bmk2\b",
+            r"\bsteam\b",
+            r"\bplaystation\b",
+            r"\bnintendo\b",
+            r"\bxbox\b",
+            r"\bdecathlon\b",
+            r"\bgo\s*sport",
+            r"\bzalando\b",
+            r"\bvinted\b",
+        ],
+    ),
+    (
+        "Investissement",
+        [
+            r"\bachat\s+(?:titres|actions|etf|opcvm)",
+            r"\bversement\s+pea\b",
+            r"\bversement\s+per\b",
+            r"\bversement\s+assurance\s+vie",
+            r"\bbinance\b",
+            r"\bcoinbase\b",
+            r"\bkraken\b",
+            r"\bbitstamp\b",
+            r"\bbitpanda\b",
+        ],
+    ),
+    (
+        "Impôts",
+        [
+            r"\bdgfip\b",
+            r"\bimpot\s+sur\s+le\s+revenu",
+            r"\bimpots\.gouv",
+            r"\bprelevement\s+a\s+la\s+source",
+            r"\btaxe\s+(?:fonciere|habitation)",
+        ],
+    ),
+]

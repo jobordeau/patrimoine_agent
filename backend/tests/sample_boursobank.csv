@@ -1,0 +1,6 @@
+dateOp;dateVal;label;category;categoryParent;supplierFound;amount;accountNum;accountLabel;accountbalance
+2024-11-15;2024-11-15;"CARTE 14/11/24 CARREFOUR MARKET PARIS";"Alimentation";"Vie quotidienne";"";-42,30;00012345678;"BoursoBank Compte courant";1234,56
+2024-11-14;2024-11-14;"VIR INST RECU SALAIRE NOVEMBRE";"Salaire";"Revenus";"";2850,00;00012345678;"BoursoBank Compte courant";1276,86
+2024-11-13;2024-11-13;"PRLV SEPA NETFLIX";"Abonnement";"Loisirs";"";-13,49;00012345678;"BoursoBank Compte courant";-1573,14
+2024-11-12;2024-11-12;"CARTE 11/11/24 SHELL STATION SERVICE";"Carburant";"Transport";"";-65,40;00012345678;"BoursoBank Compte courant";-1559,65
+2024-11-10;2024-11-10;"VIR SEPA LIVRET A";"Virement";"Vie quotidienne";"";-500,00;00012345678;"BoursoBank Compte courant";-1494,25

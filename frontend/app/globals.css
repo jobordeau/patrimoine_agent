@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === Imports de fontes === */
+/* Fraunces : serif moderne avec un caractère affirmé. Variable. */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&display=swap");
+/* Geist Sans + Mono : moderne, lisible, pas Inter. */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap");
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    /* Grain subtil sur le fond pour casser le flat */
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(217, 119, 6, 0.08), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(217, 119, 6, 0.04), transparent 70%);
+    background-attachment: fixed;
+  }
+
+  /* Chiffres tabulaires partout pour aligner les colonnes de montants */
+  .tabular-nums,
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Scrollbar personnalisée discrète */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-bg-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-dim;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-bg-raised border border-bg-border rounded-lg;
+  }
+
+  .label-eyebrow {
+    @apply text-xs font-mono uppercase tracking-wider2 text-ink-subtle;
+  }
+
+  .number-display {
+    @apply font-display tabular-nums;
+    font-feature-settings: "ss01";
+  }
+}
