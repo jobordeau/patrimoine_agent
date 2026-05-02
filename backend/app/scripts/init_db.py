@@ -22,7 +22,7 @@ from sqlalchemy import select
 # de Base.metadata. Sans cette import, create_all ne crée rien.
 from app import models  # noqa: F401
 from app.core.logging import get_logger, setup_logging
-from app.db.session import Base, SessionLocal, engine
+from app.db.session import Base, SessionLocal, get_engine
 from app.models.transaction import Category
 from app.models.user import User
 
@@ -54,7 +54,7 @@ DEFAULT_USER_PASSWORD = "change-me"  # mot de passe par défaut, à changer apr�
 
 def init_db() -> None:
     logger.info("Création des tables…")
-    Base.metadata.create_all(engine, checkfirst=True)
+    Base.metadata.create_all(get_engine(), checkfirst=True)
 
     with SessionLocal() as db:
         # Utilisateur par défaut

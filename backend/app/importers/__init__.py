@@ -7,11 +7,13 @@ Pour ajouter un nouvel importateur :
 """
 from app.importers.base import BaseImporter, ImportResult, ParsedTransaction
 from app.importers.boursobank import BoursoBankCSVImporter
+from app.importers.caisse_epargne import CaisseEpargneCSVImporter
 from app.importers.ofx import OFXImporter
 from app.importers.revolut import RevolutCSVImporter
 
 IMPORTERS: dict[str, type[BaseImporter]] = {
     "boursobank_csv": BoursoBankCSVImporter,
+    "caisse_epargne_csv": CaisseEpargneCSVImporter,
     "revolut_csv": RevolutCSVImporter,
     "ofx": OFXImporter,
 }

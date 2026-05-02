@@ -97,7 +97,7 @@ def update_transaction(
 
 
 @router.delete("/{tx_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_transaction(tx_id: str, db: DbSession, user: CurrentUser) -> None:
+def delete_transaction(tx_id: str, db: DbSession, user: CurrentUser):
     if not TransactionService(db).delete(user.id, tx_id):
         raise HTTPException(status_code=404, detail="Transaction introuvable")
 

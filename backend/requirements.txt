@@ -6,8 +6,10 @@ python-multipart==0.0.20
 # Database
 sqlalchemy==2.0.36
 alembic==1.14.0
-sqlcipher3-binary==0.5.4   # SQLite chiffré
-pysqlcipher3==1.2.0
+# SQLCipher (chiffrement at-rest) — optionnel, désactivé par défaut sur Windows.
+# Pour l'activer : DB_ENCRYPTION=true dans .env, puis installer la bonne lib :
+#   Linux/Mac  : pip install sqlcipher3-binary
+#   Windows    : voir docs/ENCRYPTION.md (nécessite OpenSSL précompilé)
 
 # Validation & settings
 pydantic==2.10.3

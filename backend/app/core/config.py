@@ -33,10 +33,13 @@ class Settings(BaseSettings):
 
     # === DB ===
     db_path: Path = Path("./data/patrimoine.db")
-    db_passphrase: str = Field(min_length=16)
+    db_passphrase: str = Field(default="change-me-not-used-when-encryption-off", min_length=8)
+    # Chiffrement SQLCipher. False par défaut (Windows-compatible).
+    # Mettre true + installer sqlcipher3-binary pour activer.
+    db_encryption: bool = False
 
     # === Auth ===
-    jwt_secret: str = Field(min_length=32)
+    jwt_secret: str = Field(default="change-me-in-dot-env-file-min-32-chars!!", min_length=32)
     jwt_algorithm: str = "HS256"
     jwt_expire_minutes: int = 60
 

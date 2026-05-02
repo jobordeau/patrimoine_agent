@@ -30,7 +30,7 @@ async def lifespan(app: FastAPI):
     - démarrage du serveur MCP
     """
     logger.info("Démarrage de %s v%s (env=%s)", settings.app_name, settings.app_version, settings.app_env)
-    logger.info("DB chiffrée : %s", settings.db_path)
+    logger.info("Base de données : %s", settings.db_path)
     yield
     logger.info("Arrêt de l'application")
 

@@ -23,6 +23,6 @@ def create_category(
 
 
 @router.delete("/{category_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_category(category_id: str, db: DbSession, user: CurrentUser) -> None:
+def delete_category(category_id: str, db: DbSession, user: CurrentUser):
     if not CategoryService(db).delete(user.id, category_id):
         raise HTTPException(status_code=404, detail="Catégorie introuvable")

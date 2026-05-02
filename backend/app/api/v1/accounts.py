@@ -67,7 +67,7 @@ def delete_account(
     account_id: str,
     db: DbSession,
     user: CurrentUser,
-) -> None:
+):
     service = AccountService(db)
     if not service.delete(user.id, account_id):
         raise HTTPException(status_code=404, detail="Compte introuvable")
