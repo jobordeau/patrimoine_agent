@@ -15,29 +15,29 @@ class ApiError extends Error {
 }
 
 async function request<T>(
-  path: string,
-  options: RequestInit = {}
+    path: string,
+    options: RequestInit = {}
 ): Promise<T> {
-  const res = await fetch(`${BASE}${path}`, {
-    headers: {
-      "Content-Type": "application/json",
-      ...options.headers,
-    },
-    ...options,
-  });
+    const res = await fetch(`${BASE}${path}`, {
+        headers: {
+            "Content-Type": "application/json",
+            ...options.headers,
+        },
+        ...options,
+    });
 
-  if (!res.ok) {
-    let detail: unknown;
-    try {
-      detail = await res.json();
-    } catch {
-      detail = await res.text();
+    if (!res.ok) {
+        const raw = await res.text();
+        let detail: unknown = raw;
+        try {
+            detail = JSON.parse(raw);
+        } catch {
+        }
+        throw new ApiError(res.status, `API ${res.status}`, detail);
     }
-    throw new ApiError(res.status, `API ${res.status}`, detail);
-  }
 
-  if (res.status === 204) return undefined as T;
-  return res.json();
+    if (res.status === 204) return undefined as T;
+    return res.json();
 }
 
 // === Types partagés (miroirs des schémas Pydantic) ===
@@ -243,4 +243,68 @@ export const api = {
       errors: string[];
     }>;
   },
+
+  // === Agent IA ===
+  agentStatus: () =>
+    request<{
+      mode: string;
+      model: string;
+      model_name?: string;
+      available: boolean;
+      error?: string;
+    }>("/agent/status"),
+  agentChat: (messages: ChatMessage[]) =>
+    request<AgentChatResponse>("/agent/chat", {
+      method: "POST",
+      body: JSON.stringify({ messages }),
+    }),
+  confirmAction: (actionId: string) =>
+    request<{ status: string; result: any }>(
+      `/agent/actions/${actionId}/confirm`,
+      { method: "POST" }
+    ),
+  rejectAction: (actionId: string) =>
+    request<{ status: string }>(`/agent/actions/${actionId}/reject`, {
+      method: "POST",
+    }),
+  agentActions: (limit = 50) =>
+    request<AgentActionRecord[]>(`/agent/actions?limit=${limit}`),
 };
+
+// === Types agent ===
+
+export interface ChatMessage {
+  role: "system" | "user" | "assistant" | "tool";
+  content: string;
+  tool_calls?: Array<{
+    id: string;
+    type: string;
+    function: { name: string; arguments: string };
+  }>;
+  tool_call_id?: string;
+}
+
+export interface PendingAction {
+  action_id: string;
+  tool_name: string;
+  arguments: Record<string, unknown>;
+  description: string;
+}
+
+export interface AgentChatResponse {
+  content: string;
+  new_messages: ChatMessage[];
+  pending_action: PendingAction | null;
+  model: string;
+  iterations: number;
+}
+
+export interface AgentActionRecord {
+  id: string;
+  tool_name: string;
+  arguments: string;
+  status: "proposed" | "confirmed" | "rejected" | "failed";
+  result: string | null;
+  llm_model: string | null;
+  created_at: string;
+}

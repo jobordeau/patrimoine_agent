@@ -12,13 +12,17 @@ const SOURCE_LABELS: Record<string, { label: string; hint: string }> = {
     label: "BoursoBank — CSV",
     hint: "Espace client → Mes opérations → Exporter (CSV)",
   },
+  caisse_epargne_csv: {
+    label: "Caisse d'Épargne — CSV",
+    hint: "Espace client → Comptes → Télécharger (CSV)",
+  },
   revolut_csv: {
     label: "Revolut — CSV",
     hint: "App Revolut → Comptes → ⋮ → Relevé → Excel/CSV",
   },
   ofx: {
     label: "OFX (générique)",
-    hint: "Caisse d'Épargne, BNP, Crédit Agricole, etc.",
+    hint: "Format standard, fonctionne pour BNP, Crédit Agricole, etc.",
   },
 };
 

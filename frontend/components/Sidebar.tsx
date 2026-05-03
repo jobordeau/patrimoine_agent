@@ -10,6 +10,7 @@ const NAV = [
   { href: "/accounts", label: "Comptes", icon: Wallet },
   { href: "/transactions", label: "Transactions", icon: Receipt },
   { href: "/import", label: "Importer", icon: Upload },
+  { href: "/agent", label: "Agent IA", icon: Sparkles },
 ];
 
 export function Sidebar() {
@@ -25,7 +26,7 @@ export function Sidebar() {
             <div className="font-display text-lg leading-none tracking-tight italic">
               Patrimoine
             </div>
-            <div className="label-eyebrow mt-1">v0.1 — local</div>
+            <div className="label-eyebrow mt-1">v0.2 — local</div>
           </div>
         </div>
       </div>
@@ -55,14 +56,10 @@ export function Sidebar() {
         })}
       </nav>
 
-      {/* Footer / agent IA placeholder */}
+      {/* Footer */}
       <div className="p-4 border-t border-bg-border">
-        <div className="flex items-center gap-2 text-xs text-ink-subtle font-mono uppercase tracking-wider2 mb-2">
-          <Sparkles className="w-3.5 h-3.5" strokeWidth={1.5} />
-          Agent IA
-        </div>
-        <div className="text-xs text-ink-muted leading-relaxed">
-          Bientôt : chat avec ton patrimoine, swap LLM local/cloud.
+        <div className="text-xs text-ink-subtle font-mono">
+          local-first · 0 cloud
         </div>
       </div>
     </aside>
